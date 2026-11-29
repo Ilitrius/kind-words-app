@@ -60,9 +60,9 @@ class KindWordsApp : Application() {
                     app.rpkindwords.widget.WidgetRefresh.notifyChanged()
                 }
             }
-            // Kiko im Widget: bei Stufenwechsel neu zeichnen (seine Größe wächst mit der Stufe).
+            // Kiko im Widget: bei Stufen- oder Serienwechsel neu zeichnen (Größe wächst mit der Stufe, Flamme zeigt die Serie).
             launch {
-                kiko.state.map { it.level }.distinctUntilChanged().collect {
+                kiko.state.map { it.level to it.streakDays }.distinctUntilChanged().collect {
                     runCatching { app.rpkindwords.widget.KindWordsWidget().updateAll(this@KindWordsApp) }
                     app.rpkindwords.widget.WidgetRefresh.notifyChanged()
                 }

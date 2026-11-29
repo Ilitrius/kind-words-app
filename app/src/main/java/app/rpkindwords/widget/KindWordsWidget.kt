@@ -87,6 +87,8 @@ private class WidgetView(
     val kikoPose: Int,
     val kikoScale: Float,
     val kikoLabel: String,
+    /** Serie als "🔥 n"; leer, solange keine läuft. */
+    val kikoStreak: String,
     val kikoDescription: String,
 )
 
@@ -149,6 +151,7 @@ class KindWordsWidget : GlanceAppWidget() {
                 kikoPose = pose,
                 kikoScale = WidgetRules.kikoScale(kikoState.level, KikoRules.maxLevel),
                 kikoLabel = ctx.getString(R.string.widget_kiko_stage, shownLevel),
+                kikoStreak = if (kikoState.streakDays > 0) ctx.getString(R.string.widget_kiko_streak, kikoState.streakDays) else "",
                 kikoDescription = ctx.getString(R.string.kiko_description, ctx.getString(R.string.kiko_level, shownLevel, KikoRules.maxLevel + 1)),
             )
         }
@@ -263,6 +266,9 @@ private fun KikoSide(v: WidgetView, imageBox: Dp, columnWidth: Dp) {
     Column(modifier = GlanceModifier.width(columnWidth), horizontalAlignment = Alignment.CenterHorizontally) {
         KikoImage(v, imageBox)
         Text(text = v.kikoLabel, maxLines = 1, style = TextStyle(color = colors.primary, fontSize = 11.sp, fontWeight = FontWeight.Bold))
+        if (v.kikoStreak.isNotEmpty()) {
+            Text(text = v.kikoStreak, maxLines = 1, style = TextStyle(color = colors.primary, fontSize = 11.sp, fontWeight = FontWeight.Bold))
+        }
     }
 }
 
@@ -274,6 +280,10 @@ private fun KikoInline(v: WidgetView, height: Dp) {
         KikoImage(v, height)
         Spacer(GlanceModifier.width(4.dp))
         Text(text = v.kikoLabel, maxLines = 1, style = TextStyle(color = colors.primary, fontSize = 10.sp, fontWeight = FontWeight.Bold))
+        if (v.kikoStreak.isNotEmpty()) {
+            Spacer(GlanceModifier.width(6.dp))
+            Text(text = v.kikoStreak, maxLines = 1, style = TextStyle(color = colors.primary, fontSize = 10.sp, fontWeight = FontWeight.Bold))
+        }
     }
 }
 
