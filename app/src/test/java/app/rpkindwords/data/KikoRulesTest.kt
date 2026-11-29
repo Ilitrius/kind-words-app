@@ -81,4 +81,48 @@ class KikoRulesTest {
         assertEquals(3, s.xp)
         assertTrue(s.lastTickMillis == 50 * h)
     }
+
+    private fun doDay(s: KikoEntity, day: Long) = KikoRules.apply(s, KikoEvent.REMINDER, day)
+
+    @Test fun fiveDaysInARowGiveOneBonusAndRestartCycle() {
+        var s = KikoEntity()
+        for (d in 100L..103L) s = doDay(s, d)
+        assertEquals(4, s.streakDays)
+        assertEquals(4 * KikoEvent.REMINDER.xp, s.xp)
+        s = doDay(s, 104)
+        assertEquals(5 * KikoEvent.REMINDER.xp + KikoRules.STREAK_BONUS_XP, s.xp)
+        assertEquals(0, s.streakDays)
+        s = doDay(s, 105)
+        assertEquals(1, s.streakDays)
+    }
+
+    @Test fun sameDayCountsOnlyOnce() {
+        var s = KikoEntity()
+        repeat(3) { s = KikoRules.apply(s, KikoEvent.SHARE, 100) }
+        assertEquals(1, s.streakDays)
+    }
+
+    @Test fun oneMissedDayIsForgivenOncePerCycle() {
+        var s = doDay(KikoEntity(), 100)
+        s = doDay(s, 102) // Gnadentag
+        assertEquals(2, s.streakDays)
+        assertTrue(s.graceUsed)
+        s = doDay(s, 104) // zweite Lücke im selben Zyklus: Neustart
+        assertEquals(1, s.streakDays)
+        assertEquals(false, s.graceUsed)
+    }
+
+    @Test fun longGapRestartsStreakWithoutBonus() {
+        var s = KikoEntity()
+        for (d in 100L..102L) s = doDay(s, d)
+        s = doDay(s, 106)
+        assertEquals(1, s.streakDays)
+    }
+
+    @Test fun clockRollbackDoesNotCountForStreak() {
+        var s = doDay(KikoEntity(), 100)
+        s = doDay(s, 99)
+        assertEquals(1, s.streakDays)
+        assertEquals(100L, s.lastStreakDay)
+    }
 }

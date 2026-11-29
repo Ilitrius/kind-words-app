@@ -55,6 +55,13 @@ fun KikoCard(state: KikoEntity, modifier: Modifier = Modifier) {
                 if (state.level < KikoRules.maxLevel) {
                     LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
                     Text(stringResource(R.string.kiko_hint), style = MaterialTheme.typography.bodySmall)
+                    if (state.streakDays > 0) {
+                        Text(
+                            stringResource(R.string.kiko_streak, state.streakDays, KikoRules.STREAK_DAYS),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
                 } else {
                     Text(stringResource(R.string.kiko_max), style = MaterialTheme.typography.bodySmall)
                 }

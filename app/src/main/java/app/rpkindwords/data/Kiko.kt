@@ -1,5 +1,6 @@
 package app.rpkindwords.data
 
+import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Entity
 import androidx.room.Insert
@@ -28,6 +29,12 @@ data class KikoEntity(
     val shareToday: Int = 0,
     val favoriteToday: Int = 0,
     val reminderToday: Int = 0,
+    /** Tage in Folge (0..4) im laufenden 5-Tage-Zyklus; nach dem Bonus wieder 0. */
+    @ColumnInfo(defaultValue = "0") val streakDays: Int = 0,
+    /** Kalendertag (Epoch-Day) des zuletzt gezählten Tages; 0 = nie. */
+    @ColumnInfo(defaultValue = "0") val lastStreakDay: Long = 0L,
+    /** Gnadentag in diesem Zyklus schon genutzt. */
+    @ColumnInfo(defaultValue = "0") val graceUsed: Boolean = false,
 )
 
 @Dao
@@ -51,6 +58,10 @@ object KikoRules {
     /** Offline: 1 XP je volle 6 h seit dem letzten Start, höchstens 4 je Start. */
     const val PASSIVE_HOURS_PER_XP = 6
     const val PASSIVE_MAX_XP = 4
+
+    /** Serie: nach 5 gezählten Tagen in Folge einmalig Bonus-XP; ein verpasster Tag je Zyklus ist verziehen. */
+    const val STREAK_DAYS = 5
+    const val STREAK_BONUS_XP = 10
 
     fun levelFor(xp: Int): Int = thresholds.indexOfLast { xp >= it }.coerceAtLeast(0)
 
@@ -76,9 +87,25 @@ object KikoRules {
         return s.copy(xp = xp, level = levelFor(xp))
     }
 
+    /**
+     * Zählt [day] für die Serie (höchstens einmal je Tag; zurückgestellte Uhr zählt nicht).
+     * Lücke 1 Tag = weiter, Lücke 2 Tage = Gnadentag (einmal je Zyklus), sonst Neustart bei 1.
+     */
+    private fun withStreak(s: KikoEntity, day: Long): KikoEntity {
+        if (day <= s.lastStreakDay) return s
+        val gap = day - s.lastStreakDay
+        val continues = s.lastStreakDay > 0L && (gap == 1L || (gap == 2L && !s.graceUsed))
+        val days = if (continues) s.streakDays + 1 else 1
+        val grace = if (continues) s.graceUsed || gap == 2L else false
+        val counted = s.copy(streakDays = days, lastStreakDay = day, graceUsed = grace)
+        return if (days >= STREAK_DAYS) {
+            addXp(counted.copy(streakDays = 0, graceUsed = false), STREAK_BONUS_XP)
+        } else counted
+    }
+
     /** Ereignis verbuchen; über der Tagesgrenze des Typs gibt es nichts (kein Farmen). */
     fun apply(s: KikoEntity, e: KikoEvent, day: Long): KikoEntity {
-        val d = withDay(s, day)
+        val d = withStreak(withDay(s, day), day)
         if (todayCount(d, e) >= e.dailyCap) return d
         val counted = when (e) {
             KikoEvent.SHARE -> d.copy(shareToday = d.shareToday + 1)

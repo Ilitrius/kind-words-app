@@ -183,5 +183,6 @@
     <string name="kiko_level">Stufe %1$d von %2$d</string>
     <string name="kiko_description">Gecko Kiko, %1$s</string>
     <string name="kiko_hint">Teile einen Satz, speichere einen Favoriten oder öffne eine Erinnerung – so wächst Kiko.</string>
+    <string name="kiko_streak">🔥 %1$d von %2$d Tagen am Stück – dann bekommt Kiko einen kleinen Bonus.</string>
     <string name="kiko_max">Kiko ist ausgewachsen. Danke für deine lieben Worte!</string>
 </resources>

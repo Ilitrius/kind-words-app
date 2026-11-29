@@ -9,7 +9,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** Prüft Migration 1 -> 2: Bestandsdaten bleiben, kiko_state entsteht passend zum Schema 2. */
+/** Prüft Migration 1 -> 2 und 2 -> 3: Bestandsdaten bleiben, kiko_state entsteht passend zum Schema 2. */
 @RunWith(AndroidJUnit4::class)
 class MigrationTest {
     private val dbName = "migration-test"
@@ -46,6 +46,27 @@ class MigrationTest {
             assertEquals(0, it.getInt(0))
         }
         db.execSQL("INSERT INTO kiko_state VALUES (1, 0, 0, 0, 0, 0, 0, 0)")
+        db.close()
+    }
+
+    @Test
+    fun migrate2To3_keepsKikoState_andAddsStreakColumns() {
+        helper.createDatabase(dbName, 2).apply {
+            execSQL("INSERT INTO kiko_state VALUES (1, 2, 55, 7, 9, 1, 2, 0)")
+            close()
+        }
+
+        val db = helper.runMigrationsAndValidate(dbName, 3, true, AppDatabase.MIGRATION_2_3)
+
+        db.query("SELECT xp, level, streakDays, lastStreakDay, graceUsed FROM kiko_state WHERE id = 1").use {
+            assertEquals(1, it.count)
+            it.moveToFirst()
+            assertEquals(55, it.getInt(0))
+            assertEquals(2, it.getInt(1))
+            assertEquals(0, it.getInt(2))
+            assertEquals(0L, it.getLong(3))
+            assertEquals(0, it.getInt(4))
+        }
         db.close()
     }
 }
