@@ -100,7 +100,7 @@ interface MessageDao {
     suspend fun countVisible(language: String): Int
 }
 
-@Database(entities = [MessageEntity::class, KikoEntity::class], version = 2, exportSchema = true)
+@Database(entities = [MessageEntity::class, KikoEntity::class], version = 3, exportSchema = true)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun messageDao(): MessageDao
     abstract fun kikoDao(): KikoDao
@@ -115,6 +115,15 @@ abstract class AppDatabase : RoomDatabase() {
                         "`shareToday` INTEGER NOT NULL, `favoriteToday` INTEGER NOT NULL, `reminderToday` INTEGER NOT NULL, " +
                         "PRIMARY KEY(`id`))",
                 )
+            }
+        }
+
+        /** 1.2.1 -> 1.3.0: Serien-Felder für Kiko, bestehender Stand bleibt. */
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `kiko_state` ADD COLUMN `streakDays` INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE `kiko_state` ADD COLUMN `lastStreakDay` INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE `kiko_state` ADD COLUMN `graceUsed` INTEGER NOT NULL DEFAULT 0")
             }
         }
     }

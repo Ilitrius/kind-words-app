@@ -174,6 +174,7 @@
     <string name="widget_description">A warm sentence on your home screen, new every day.</string>
     <string name="widget_new">New</string>
     <string name="widget_kiko_stage">Level %1$d</string>
+    <string name="widget_kiko_streak">🔥 %1$d</string>
     <string name="widget_empty">Open the app once to load your sentences.</string>
     <string name="widget_preview_text">You make my days brighter, sweetheart. ❤️</string>
     <string name="widget_config_title">Choose a category</string>
@@ -183,5 +184,6 @@
     <string name="kiko_level">Level %1$d of %2$d</string>
     <string name="kiko_description">Kiko the gecko, %1$s</string>
     <string name="kiko_hint">Share a message, save a favorite or open a reminder to help Kiko grow.</string>
+    <string name="kiko_streak">🔥 %1$d of %2$d days in a row – then Kiko gets a little bonus.</string>
     <string name="kiko_max">Kiko is fully grown. Thank you for your kind words!</string>
 </resources>
