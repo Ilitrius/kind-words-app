@@ -4,7 +4,7 @@ Aufruf:  python -I store/tools/frame_screenshots.py   (nach capture_screenshots.
 Foldable: FOLD=square|43|outer setzen -> Ausgabe play-screenshots-fold/<modus>/<lang>:
   square = aufgeklappt 1:1 (2400x2400), 43 = aufgeklappt 4:3 (2400x1800), outer = zugeklappt Aussendisplay 10:16 (1500x2400).
   Eingabe: screenshots-fold (aufgeklappt) bzw. screenshots-fold-outer.
-Eingabe: store/graphics/screenshots/<lang>_<n>_<name>.png
+Eingabe: store/graphics/screenshots/<lang>_<n>_<name>.png  (1b_kiko und 1c_widget: von Hand aufnehmen, fehlende Rohbilder werden uebersprungen)
 Ausgabe: store/graphics/play-screenshots/<lang>/<n>_<name>.png  (1350x2400, 9:16 wie von Play verlangt)
 """
 import os
@@ -28,6 +28,8 @@ SS = 2
 CAPTIONS = {
     "en": {
         "1_home": "Kind words,\none tap away",
+        "1b_kiko": "Kiko grows\nwith you",
+        "1c_widget": "Kind word of the day\non your home screen",
         "2_emoji": "12 categories,\nalso emoji & symbols",
         "3_share": "Share in any\nmessenger",
         "4_favorites": "Keep your\nfavorites",
@@ -36,6 +38,8 @@ CAPTIONS = {
     },
     "de": {
         "1_home": "Nette Worte,\nein Tipp entfernt",
+        "1b_kiko": "Kiko wächst\nmit dir",
+        "1c_widget": "Dein Wort des Tages\nim Widget",
         "2_emoji": "12 Kategorien,\nauch Emoji & Symbole",
         "3_share": "In jedem Messenger\nteilen",
         "4_favorites": "Behalte deine\nFavoriten",
@@ -91,5 +95,9 @@ for lang, caps in CAPTIONS.items():
     out_dir = os.path.join(BASE, "play-screenshots-fold" if FOLD else "play-screenshots", *([FOLD] if FOLD else []), lang)
     os.makedirs(out_dir, exist_ok=True)
     for key, cap in caps.items():
-        frame(os.path.join(SRC, f"{lang}_{key}.png"), cap, os.path.join(out_dir, f"{key}.png"))
+        src = os.path.join(SRC, f"{lang}_{key}.png")
+        if not os.path.exists(src):  # z. B. 1b_kiko und 1c_widget: von Hand aufgenommen (siehe store/SCREENSHOTS-1.2.1.md)
+            print("uebersprungen (Rohbild fehlt):", src)
+            continue
+        frame(src, cap, os.path.join(out_dir, f"{key}.png"))
 print("ok")

@@ -1,13 +1,13 @@
 # Play-Store-Screenshots 1.2.1: Plan (2026-11-29)
 
-Ziel: 8 Telefon-Bilder je Sprache (Play-Maximum), mit Kiko und Widget. Bestehendes Werkzeug: `store/tools/capture_screenshots.py` (Emulator, Aufnahme) und `frame_screenshots.py` (Rahmen und Überschrift, Texte im Block `CAPTIONS`). Für neue Bilder dort die Schlüssel `2_kiko` und `3_widget` ergänzen.
+Ziel: 8 Telefon-Bilder je Sprache (Play-Maximum), mit Kiko und Widget. Bestehendes Werkzeug: `store/tools/capture_screenshots.py` (Emulator, Aufnahme) und `frame_screenshots.py` (Rahmen und Überschrift, Texte im Block `CAPTIONS`). Die neuen Schlüssel `1b_kiko` und `1c_widget` sind dort schon eingetragen (sie sortieren zwischen `1_home` und `2_emoji`). Die Rohbilder dazu nimmst du von Hand auf und speicherst sie als `store/graphics/screenshots/<de|en>_1b_kiko.png` und `<de|en>_1c_widget.png` (1080×2400). Fehlen sie, überspringt das Rahmen-Skript sie.
 
 ## Reihenfolge und Texte
 | Nr. | Motiv (was auf dem Bildschirm steht) | Überschrift DE | Überschrift EN |
 |---|---|---|---|
 | 1 | Startseite mit einem Satz, Kategorie "Liebe" (vorhanden: `1_home`) | Nette Worte,\nein Tipp entfernt | Kind words,\none tap away |
-| 2 | Startseite mit der Kiko-Karte, Kiko mittlere Stufe (z. B. Stufe 4 von 8), Fortschrittsbalken sichtbar (neu: `2_kiko`) | Kiko wächst\nmit dir | Kiko grows\nwith you |
-| 3 | Startbildschirm mit breitem Widget (Satz, Kiko, "Stufe 4", Knöpfe Neu, Teilen, Favorit) auf ruhigem Hintergrundbild (neu: `3_widget`) | Dein Wort des Tages\nauf dem Startbildschirm | Your kind word\nof the day, on your home screen |
+| 2 | Startseite mit der Kiko-Karte, Kiko mittlere Stufe (z. B. Stufe 4 von 8), Fortschrittsbalken sichtbar (neu: `1b_kiko`) | Kiko wächst\nmit dir | Kiko grows\nwith you |
+| 3 | Startbildschirm mit breitem Widget (Satz, Kiko, "Stufe 4", Knöpfe Neu, Teilen, Favorit) auf ruhigem Hintergrundbild (neu: `1c_widget`) | Dein Wort des Tages\nim Widget | Kind word of the day\non your home screen |
 | 4 | Teilen-Dialog (vorhanden: `3_share`) | In jedem Messenger\nteilen | Share in any\nmessenger |
 | 5 | Kategorien, Emoji (vorhanden: `2_emoji`) | 12 Kategorien,\nauch Emoji & Symbole | 12 categories,\nalso emoji & symbols |
 | 6 | Favoriten (vorhanden: `4_favorites`) | Behalte deine\nFavoriten | Keep your\nfavorites |
