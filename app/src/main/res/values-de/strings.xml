@@ -117,6 +117,8 @@
     <string name="onboarding_1_text">Kurze, warme Sätze für die Person, die dir wichtig ist. Sag sie laut oder schick sie per Nachricht.</string>
     <string name="onboarding_2_title">Vorschlagen, teilen, merken</string>
     <string name="onboarding_2_text">Tippe auf \"Neuer Vorschlag\" für einen frischen Satz. Teile ihn in jedem Messenger, kopiere ihn oder merke ihn dir mit dem Herz als Favorit.</string>
+    <string name="onboarding_kiko_title">Das ist Kiko</string>
+    <string name="onboarding_kiko_text">Kiko ist dein kleiner Gecko. Teile einen Satz, speichere einen Favoriten oder öffne eine Erinnerung, dann wächst er mit dir.</string>
     <string name="onboarding_3_title">Erinnerungen und eigene Sätze</string>
     <string name="onboarding_3_text">In den Einstellungen legst du fest, wann dich die App erinnert. Unter \"Eigene Sätze\" schreibst du deine eigenen. Deine Sätze bleiben auf deinem Gerät.</string>
 

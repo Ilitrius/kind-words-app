@@ -39,6 +39,7 @@ private data class Step(val title: Int, val text: Int, val pose: Int)
 private val steps = listOf(
     Step(R.string.onboarding_1_title, R.string.onboarding_1_text, R.drawable.kiko_pose1_winken),
     Step(R.string.onboarding_2_title, R.string.onboarding_2_text, R.drawable.kiko_pose2_herz),
+    Step(R.string.onboarding_kiko_title, R.string.onboarding_kiko_text, R.drawable.kiko_pose8_brille),
     Step(R.string.onboarding_3_title, R.string.onboarding_3_text, R.drawable.kiko_pose7_jubel),
 )
 

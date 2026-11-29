@@ -108,6 +108,7 @@ Das „Gehirn“ des Projekts: Entscheidungen, Fakten, Fallstricke. Wird von Men
 - Kein Release-Bundle in der Cloud (Upload-Keystore nur lokal), kein Emulator.
 
 ## 2026-11-06 Release 1.0.10 (Build 10)
+- 2026-11-29 Onboarding um Schritt "Das ist Kiko" erweitert (jetzt 4 Schritte: Willkommen, Vorschlagen/teilen/merken, Kiko mit Pose Sonnenbrille, Erinnerungen/eigene Sätze; Strings `onboarding_kiko_*` de/en). Nur für neue Nutzer, weil `onboarding_seen` gesetzt bleibt; kein Update-Hinweis. Ungebaut (kein Android-SDK in der Cloud): Lint, Emulator-Prüfung und Versionsnummer stehen aus.
 - Onboarding (3 Schritte, Überspringen, DataStore-Flag onboarding_seen; Update-Nutzer sehen es einmal; nie am selben Start wie die Spendenbitte), Einstellungen: "App bewerten" (market:// mit Web-Fallback) + "Feedback senden" (mailto, Adresse aus links.xml wie im Impressum), ASO-Beschreibung de/en erweitert (keine Markennamen, keine Testimonials), Datenschutz 12a. Kein INTERNET, keine neue Bibliothek. Im Emulator getestet (de/en, Release-APK). In-App-Review bewusst nicht umgesetzt.
 - Stolperstein: Apostroph in strings.xml als &#8217; (sed/Python-Escape griff nicht).
 
