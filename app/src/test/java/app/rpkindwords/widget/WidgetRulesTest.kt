@@ -17,13 +17,13 @@ class WidgetRulesTest {
     @Test fun knownCategoryKept() = assertEquals("humor", WidgetRules.sanitizeCategory("humor"))
 
     @Test fun kikoScaleGrowsWithLevel() {
-        assertEquals(0.55f, WidgetRules.kikoScale(0, 7), 0.0001f)
+        assertEquals(0.75f, WidgetRules.kikoScale(0, 7), 0.0001f)
         assertEquals(1f, WidgetRules.kikoScale(7, 7), 0.0001f)
         assertTrue(WidgetRules.kikoScale(3, 7) > WidgetRules.kikoScale(2, 7))
     }
 
     @Test fun kikoScaleIsClamped() {
-        assertEquals(0.55f, WidgetRules.kikoScale(-4, 7), 0.0001f)
+        assertEquals(0.75f, WidgetRules.kikoScale(-4, 7), 0.0001f)
         assertEquals(1f, WidgetRules.kikoScale(99, 7), 0.0001f)
         assertEquals(1f, WidgetRules.kikoScale(3, 0), 0.0001f)
     }

@@ -34,6 +34,7 @@ import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
+import androidx.glance.layout.fillMaxHeight
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
@@ -170,8 +171,9 @@ object WidgetRefresh {
 }
 
 /**
- * Drei Größenstufen (klein, breit, groß). Die Knopfleiste (Neu, Teilen, Favorit) steht immer unten und hat Vorrang vor dem Satz:
- * klein nur mit Symbolen, breit und groß mit Beschriftung; der App-Name erscheint nur in der großen Stufe.
+ * Drei Größenstufen (klein, breit, groß). Die Knopfleiste (Neu, Teilen, Favorit) steht immer unten und hat Vorrang vor dem Satz.
+ * Breit und groß: Satz links, Kiko mit Stufe rechts daneben (die Höhe gehört dem Satz). Groß zeigt zusätzlich den App-Namen.
+ * Klein: schmale Zeile mit Kiko und Stufe über dem Satz; der Satz zeigt dort nur etwa zwei Zeilen.
  */
 @Composable
 private fun WidgetBody(v: WidgetView) {
@@ -188,19 +190,38 @@ private fun WidgetBody(v: WidgetView) {
             .clickable(actionStartActivity<MainActivity>()),
     ) {
         Column(modifier = GlanceModifier.fillMaxSize()) {
-            KikoHeader(v, large = large, headerHeight = if (large) 48.dp else if (wide) 32.dp else 26.dp)
-            Spacer(GlanceModifier.height(if (large) 6.dp else 3.dp))
-            Box(modifier = GlanceModifier.fillMaxWidth().defaultWeight(), contentAlignment = Alignment.CenterStart) {
+            val sentence: @Composable () -> Unit = {
                 Text(
                     text = v.text ?: v.emptyLabel,
                     maxLines = if (large) 6 else if (wide) 4 else 5,
                     style = TextStyle(
                         color = colors.onPrimaryContainer,
-                        fontSize = if (large) 22.sp else if (wide) 16.sp else 13.sp,
+                        fontSize = if (large) 22.sp else if (wide) 16.sp else 12.sp,
                         fontWeight = FontWeight.Medium,
                         textAlign = TextAlign.Start,
                     ),
                 )
+            }
+            if (wide) {
+                Row(modifier = GlanceModifier.fillMaxWidth().defaultWeight(), verticalAlignment = Alignment.CenterVertically) {
+                    Column(modifier = GlanceModifier.defaultWeight().fillMaxHeight(), verticalAlignment = Alignment.CenterVertically) {
+                        if (large) {
+                            Text(
+                                text = v.appName,
+                                maxLines = 1,
+                                style = TextStyle(color = colors.primary, fontSize = 12.sp, fontWeight = FontWeight.Bold),
+                            )
+                            Spacer(GlanceModifier.height(4.dp))
+                        }
+                        sentence()
+                    }
+                    Spacer(GlanceModifier.width(6.dp))
+                    KikoSide(v, imageBox = if (large) 48.dp else 30.dp, columnWidth = if (large) 64.dp else 52.dp)
+                }
+            } else {
+                KikoInline(v, height = 20.dp)
+                Spacer(GlanceModifier.height(2.dp))
+                Box(modifier = GlanceModifier.fillMaxWidth().defaultWeight(), contentAlignment = Alignment.CenterStart) { sentence() }
             }
             if (v.text != null) {
                 Spacer(GlanceModifier.height(if (wide) 6.dp else 4.dp))
@@ -223,29 +244,36 @@ private fun WidgetBody(v: WidgetView) {
     }
 }
 
-/**
- * Kopfzeile mit Kiko und seiner Stufe als kurzem Text. Kiko wächst mit der Stufe (55 % bis 100 % der Kopfzeilenhöhe).
- * Klein und breit: Kiko links, Stufe rechts daneben. Groß: App-Name links, Stufe und Kiko rechts.
- */
+/** Kiko-Bild in einer festen Box: das Bild wächst mit der Stufe, die Umgebung (Text, Knöpfe) bleibt dabei ruhig. */
 @Composable
-private fun KikoHeader(v: WidgetView, large: Boolean, headerHeight: Dp) {
-    val colors = GlanceTheme.colors
-    val stage = TextStyle(color = colors.primary, fontSize = if (large) 12.sp else 11.sp, fontWeight = FontWeight.Bold)
-    Row(modifier = GlanceModifier.fillMaxWidth().height(headerHeight), verticalAlignment = Alignment.CenterVertically) {
-        if (large) {
-            Text(text = v.appName, maxLines = 1, modifier = GlanceModifier.defaultWeight(), style = stage)
-            Text(text = v.kikoLabel, maxLines = 1, style = stage)
-            Spacer(GlanceModifier.width(6.dp))
-        }
+private fun KikoImage(v: WidgetView, box: Dp) {
+    Box(modifier = GlanceModifier.size(box), contentAlignment = Alignment.Center) {
         Image(
             provider = ImageProvider(v.kikoPose),
             contentDescription = v.kikoDescription,
-            modifier = GlanceModifier.size(headerHeight * v.kikoScale),
+            modifier = GlanceModifier.size(box * v.kikoScale),
         )
-        if (!large) {
-            Spacer(GlanceModifier.width(4.dp))
-            Text(text = v.kikoLabel, maxLines = 1, style = stage)
-        }
+    }
+}
+
+/** Breit und groß: Kiko über seiner Stufe, rechts neben dem Satz. */
+@Composable
+private fun KikoSide(v: WidgetView, imageBox: Dp, columnWidth: Dp) {
+    val colors = GlanceTheme.colors
+    Column(modifier = GlanceModifier.width(columnWidth), horizontalAlignment = Alignment.CenterHorizontally) {
+        KikoImage(v, imageBox)
+        Text(text = v.kikoLabel, maxLines = 1, style = TextStyle(color = colors.primary, fontSize = 11.sp, fontWeight = FontWeight.Bold))
+    }
+}
+
+/** Klein: schmale Zeile über dem Satz, Kiko links, Stufe daneben. */
+@Composable
+private fun KikoInline(v: WidgetView, height: Dp) {
+    val colors = GlanceTheme.colors
+    Row(modifier = GlanceModifier.fillMaxWidth().height(height), verticalAlignment = Alignment.CenterVertically) {
+        KikoImage(v, height)
+        Spacer(GlanceModifier.width(4.dp))
+        Text(text = v.kikoLabel, maxLines = 1, style = TextStyle(color = colors.primary, fontSize = 10.sp, fontWeight = FontWeight.Bold))
     }
 }
 
