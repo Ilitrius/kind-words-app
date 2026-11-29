@@ -5,6 +5,8 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import app.rpkindwords.data.BackupCodec
 import app.rpkindwords.data.BackupData
+import app.rpkindwords.data.KikoEntity
+import app.rpkindwords.data.KikoEvent
 import app.rpkindwords.data.Languages
 import app.rpkindwords.data.MessageEntity
 import app.rpkindwords.data.StyleProfile
@@ -36,9 +38,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val settings = app.settings
     private val kikoRepo = app.kiko
 
-    val kiko: StateFlow<app.rpkindwords.data.KikoEntity> =
-        kikoRepo.state.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), app.rpkindwords.data.KikoEntity())
-    fun recordKiko(event: app.rpkindwords.data.KikoEvent) { viewModelScope.launch { kikoRepo.record(event) } }
+    val kiko: StateFlow<KikoEntity> =
+        kikoRepo.state.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), KikoEntity())
+    fun recordKiko(event: KikoEvent) { viewModelScope.launch { kikoRepo.record(event) } }
 
     /** Spendenbitte: nur bei jedem 4. echten App-Start (Zähler lokal, überlebt Drehen/Sprachwechsel ohne erneute Zählung). */
     private val _donatePrompt = MutableStateFlow(false)
@@ -119,7 +121,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     /** Teilen/Kopieren: positive Rückmeldung plus Wachstum für Kiko (pro Tag gedeckelt). */
     fun recordShared(id: String) {
         recordPositive(id)
-        recordKiko(app.rpkindwords.data.KikoEvent.SHARE)
+        recordKiko(KikoEvent.SHARE)
     }
 
     /** Teilen oder Kopieren eines Satzes zählt als positive Rückmeldung (nur lokal gespeichert). */
@@ -204,7 +206,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun toggleFavorite(m: MessageEntity) {
         if (!m.favorite) {
             recordPositive(m.id)
-            recordKiko(app.rpkindwords.data.KikoEvent.FAVORITE)
+            recordKiko(KikoEvent.FAVORITE)
         }
         viewModelScope.launch { messages.setFavorite(m.id, !m.favorite) }
     }
