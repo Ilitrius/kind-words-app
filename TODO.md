@@ -16,7 +16,7 @@ Legende: `[ ]` offen · `[x]` erledigt · `[→]` offen, übernommen in "Aktuell
 11. [ ] Entscheidungen: Zielgruppe 13+ oder 16+ (DSGVO), zweite KI-Prüfung eines anderen Anbieters (`docs/APP-PLAN.md` Abschnitt 8).
 12. [ ] Optional: weitere Platzierung des Spenden-Buttons, Auto-Backup (ändert Datenschutz + Data Safety), Hinweis auf neue Inhalte, "natürliche Stimme" in der Beschreibung, 5-Wort-Überschneidungen glätten, Fold-Screenshots einsortieren.
 
-13. [ ] Kiko-Mini-Modus (Build 24 / 1.2.0): lokal bauen, `app/schemas/.../2.json` einchecken, Migration 1 auf 2 auf Gerät mit Bestandsdaten testen, Retention Tag 7/30 in der Play Console beobachten (Entscheidung nach 3 Wochen), Grafik erst nach Rechteklärung (Nr. 7) tauschen.
+13. [ ] Kiko-Mini-Modus (Build 24 / 1.2.0, PR #8 gemergt 2026-11-29; `2.json` und Migrations-androidTest vorhanden): `connectedDebugAndroidTest`, `lintDebug`, `testDebugUnitTest` (BackupCodecTest) lokal grün bestätigen, Kiko-Karte auf dem Gerät prüfen, Bundle versionCode 24 hochladen, Data Safety gegenlesen (Datenschutzseiten sind schon live), Retention Tag 7/30 beobachten (Entscheidung nach 3 Wochen), Grafik erst nach Rechteklärung (Nr. 7) tauschen.
 
 ## Setup
 - [x] Android-Projekt (SDK 36, Compose) angelegt
