@@ -11,8 +11,8 @@ val TEST_APP_ID = "ca-app-pub-3940256099942544~3347511713"
 val TEST_BANNER_ID = "ca-app-pub-3940256099942544/9214589741"
 
 // Eine Quelle für die Version: steht auch im Dateinamen von AAB/APK (kindwords-<version>-build<code>-release.aab).
-val APP_VERSION_CODE = 23
-val APP_VERSION_NAME = "1.1.2"
+val APP_VERSION_CODE = 24
+val APP_VERSION_NAME = "1.2.0"
 
 base.archivesName.set("kindwords-$APP_VERSION_NAME-build$APP_VERSION_CODE")
 
@@ -27,6 +27,7 @@ android {
     defaultConfig {
         applicationId = "app.rpkindwords"
         minSdk = 26
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         targetSdk = 36
         versionCode = APP_VERSION_CODE
         versionName = APP_VERSION_NAME
@@ -61,6 +62,8 @@ android {
             }
         }
     }
+
+    sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
 
     buildTypes {
         release {
@@ -116,6 +119,9 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.junit)
     testImplementation(libs.org.json)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.room.testing)
 }
 
 // Warnung, solange im Release noch Googles Test-IDs stehen (dann gibt es keine Einnahmen).

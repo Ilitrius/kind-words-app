@@ -42,6 +42,8 @@ object NotificationHelper {
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(ch)
     }
 
+    const val EXTRA_FROM_REMINDER = "app.rpkindwords.FROM_REMINDER"
+
     fun canPost(context: Context): Boolean {
         if (Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
@@ -54,7 +56,7 @@ object NotificationHelper {
         if (!canPost(context)) return
         createChannel(context)
         val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-        val open = PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java), flags)
+        val open = PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java).putExtra(EXTRA_FROM_REMINDER, true), flags)
         val chooser = Intent.createChooser(ShareIntents.send(text), null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         val share = PendingIntent.getActivity(context, 1, chooser, flags)
         val n = NotificationCompat.Builder(context, CHANNEL_ID)

@@ -176,4 +176,9 @@
     <string name="widget_config_title">Choose a category</string>
     <string name="widget_config_hint">Which kind of words should this widget show?</string>
     <string name="widget_config_done">Done</string>
+    <string name="kiko_title">Kiko</string>
+    <string name="kiko_level">Level %1$d of %2$d</string>
+    <string name="kiko_description">Kiko the gecko, %1$s</string>
+    <string name="kiko_hint">Share a message, save a favorite or open a reminder to help Kiko grow.</string>
+    <string name="kiko_max">Kiko is fully grown. Thank you for your kind words!</string>
 </resources>

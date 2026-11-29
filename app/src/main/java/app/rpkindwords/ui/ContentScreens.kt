@@ -102,6 +102,7 @@ fun HomeScreen(vm: MainViewModel, snackbar: SnackbarHostState, modifier: Modifie
 
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         ScreenTitle(R.string.home_title)
+        KikoCard(vm.kiko.collectAsStateWithLifecycle().value)
         CategoryBar(selected = category, onSelect = vm::selectCategory)
         val msg = current
         Card(Modifier.fillMaxWidth()) {
@@ -127,13 +128,13 @@ fun HomeScreen(vm: MainViewModel, snackbar: SnackbarHostState, modifier: Modifie
         }
         if (msg != null) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                FilledTonalButton(onClick = { vm.recordPositive(msg.id); share(context, msg.text) }, modifier = Modifier.weight(1f)) {
+                FilledTonalButton(onClick = { vm.recordShared(msg.id); share(context, msg.text) }, modifier = Modifier.weight(1f)) {
                     Icon(Icons.Filled.Share, contentDescription = null)
                     Spacer(Modifier.padding(horizontal = 4.dp))
                     Text(stringResource(R.string.action_share))
                 }
                 OutlinedButton(onClick = {
-                    vm.recordPositive(msg.id)
+                    vm.recordShared(msg.id)
                     copy(context, msg.text)
                     scope.launch { snackbar.showSnackbar(copiedText) }
                 }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.action_copy)) }
@@ -180,7 +181,7 @@ fun FavoritesScreen(vm: MainViewModel, modifier: Modifier = Modifier) {
                                     Icon(Icons.Filled.PlayArrow, contentDescription = stringResource(R.string.action_read_aloud))
                                 }
                             }
-                            IconButton(onClick = { vm.recordPositive(m.id); share(context, m.text) }) {
+                            IconButton(onClick = { vm.recordShared(m.id); share(context, m.text) }) {
                                 Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.action_share))
                             }
                             FavoriteButton(m) { vm.toggleFavorite(m) }

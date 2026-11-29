@@ -26,6 +26,16 @@ class BackupCodecTest {
         assertEquals(text, BackupCodec.decode(BackupCodec.encode(d))!!.custom.single().text)
     }
 
+    @Test fun kikoXpRoundTripAndOldBackupsStillLoad() {
+        assertEquals(42, BackupCodec.decode(BackupCodec.encode(data.copy(kikoXp = 42)))!!.kikoXp)
+        assertNull(BackupCodec.decode(BackupCodec.encode(data))!!.kikoXp)
+    }
+
+    @Test fun kikoXpOutOfRangeIsDropped() {
+        val json = """{"format":"kindwords-backup","version":1,"kiko":{"xp":999999}}"""
+        assertNull(BackupCodec.decode(json)!!.kikoXp)
+    }
+
     @Test fun systemLanguageRoundTrip() {
         val d = data.copy(contentLang = null)
         assertNull(BackupCodec.decode(BackupCodec.encode(d))!!.contentLang)

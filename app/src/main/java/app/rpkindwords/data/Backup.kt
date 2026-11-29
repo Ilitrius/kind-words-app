@@ -20,6 +20,8 @@ data class BackupData(
     /** null = Systemsprache. */
     val contentLang: String?,
     val reminder: ReminderSettings,
+    /** Kikos Erfahrungspunkte (optional, additiv im Format v1); null = nicht enthalten. */
+    val kikoXp: Int? = null,
 )
 
 /** Backup-Format v1 (JSON, offen lesbar). Lesen ist streng validiert: ungültige Dateien ergeben null. */
@@ -73,6 +75,7 @@ object BackupCodec {
                             .put("days", JSONArray(r.days.map { it.value }.sorted())),
                     ),
             )
+            .also { o -> d.kikoXp?.let { o.put("kiko", JSONObject().put("xp", it)) } }
             .toString(2)
     }
 
@@ -98,7 +101,8 @@ object BackupCodec {
             }
             val settings = o.optJSONObject("settings")
             val lang = settings?.optString("contentLang", "")?.takeIf { it in Languages.supported }
-            BackupData(custom, favorites, lang, decodeReminder(settings?.optJSONObject("reminder")))
+            val kikoXp = o.optJSONObject("kiko")?.optInt("xp", -1)?.takeIf { it in 0..KikoRules.thresholds.last() }
+            BackupData(custom, favorites, lang, decodeReminder(settings?.optJSONObject("reminder")), kikoXp)
         } catch (_: JSONException) {
             null
         }
