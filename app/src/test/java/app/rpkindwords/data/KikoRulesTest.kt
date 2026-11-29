@@ -47,6 +47,16 @@ class KikoRulesTest {
         assertEquals(0.5f, KikoRules.progress(1, 27), 0.05f)
     }
 
+    @Test fun restoreOnlyRaisesAndClamps() {
+        val s = KikoEntity(xp = 100, level = KikoRules.levelFor(100), lastTickMillis = 5)
+        assertEquals(100, KikoRules.restore(s, 20, 9).xp)
+        val up = KikoRules.restore(s, 230, 9)
+        assertEquals(230, up.xp)
+        assertEquals(KikoRules.levelFor(230), up.level)
+        assertEquals(KikoRules.thresholds.last(), KikoRules.restore(s, 99999, 9).xp)
+        assertEquals(9L, KikoRules.restore(KikoEntity(), 10, 9).lastTickMillis)
+    }
+
     @Test fun firstTickOnlySetsTimestamp() {
         val s = KikoRules.tick(KikoEntity(), 5 * h)
         assertEquals(0, s.xp)

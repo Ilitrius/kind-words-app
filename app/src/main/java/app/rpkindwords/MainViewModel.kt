@@ -223,7 +223,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     /** Backup als JSON-Text (eigene Sätze, Favoriten, Sprache, Erinnerungen). */
     suspend fun exportBackup(): String {
         val (custom, favs) = messages.backupContent()
-        return BackupCodec.encode(BackupData(custom, favs, settings.contentLanguageOverride.first(), settings.reminder.first()))
+        return BackupCodec.encode(BackupData(custom, favs, settings.contentLanguageOverride.first(), settings.reminder.first(), kikoRepo.currentXp()))
     }
 
     /** Spielt ein Backup ein; null = ungültige Datei, sonst (neue Sätze, gesetzte Favoriten). */
@@ -231,6 +231,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val data = BackupCodec.decode(json) ?: return null
         val result = messages.restoreContent(data.custom, data.favorites)
         settings.setContentLanguage(data.contentLang)
+        data.kikoXp?.let { kikoRepo.restoreXp(it) }
         // Erinnerung nur aktiv lassen, wenn Benachrichtigungen erlaubt sind (sonst bliebe der Schalter wirkungslos).
         val rem = data.reminder.let { if (it.enabled && !NotificationHelper.canPost(app)) it.copy(enabled = false) else it }
         settings.updateReminder { rem }

@@ -29,5 +29,9 @@ class KikoRepository(
     /** Beim App-Start: Offline-Fortschritt aus der Zeitdifferenz. */
     suspend fun tick() = update { s, now -> KikoRules.tick(s, now) }
 
+    suspend fun currentXp(): Int = (dao.get() ?: KikoEntity()).xp
+
+    suspend fun restoreXp(xp: Int) = update { s, now -> KikoRules.restore(s, xp, now) }
+
     suspend fun record(event: KikoEvent) = update { s, now -> KikoRules.apply(s, event, today(now)) }
 }

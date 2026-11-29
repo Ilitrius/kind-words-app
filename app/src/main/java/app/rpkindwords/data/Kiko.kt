@@ -88,6 +88,14 @@ object KikoRules {
         return addXp(counted, e.xp)
     }
 
+    /** Import: Kiko wird nie zurückgesetzt, nur auf den höheren Stand gehoben. */
+    fun restore(s: KikoEntity, xp: Int, nowMillis: Long): KikoEntity {
+        val target = xp.coerceIn(0, thresholds[maxLevel])
+        val lastTick = if (s.lastTickMillis <= 0L) nowMillis else s.lastTickMillis
+        if (target <= s.xp) return s.copy(lastTickMillis = lastTick)
+        return s.copy(xp = target, level = levelFor(target), lastTickMillis = lastTick)
+    }
+
     /**
      * Offline-Fortschritt aus der Zeitdifferenz beim Start. Erster Start und zurückgestellte Uhr
      * setzen nur den Zeitstempel (kein XP).
