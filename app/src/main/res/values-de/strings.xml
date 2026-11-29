@@ -176,4 +176,9 @@
     <string name="widget_config_title">Kategorie wählen</string>
     <string name="widget_config_hint">Welche Art von Worten soll dieses Widget zeigen?</string>
     <string name="widget_config_done">Fertig</string>
+    <string name="kiko_title">Kiko</string>
+    <string name="kiko_level">Stufe %1$d von %2$d</string>
+    <string name="kiko_description">Gecko Kiko, %1$s</string>
+    <string name="kiko_hint">Teile einen Satz, speichere einen Favoriten oder öffne eine Erinnerung – so wächst Kiko.</string>
+    <string name="kiko_max">Kiko ist ausgewachsen. Danke für deine lieben Worte!</string>
 </resources>

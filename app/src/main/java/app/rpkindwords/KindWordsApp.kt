@@ -20,6 +20,8 @@ class KindWordsApp : Application() {
     lateinit var settings: SettingsRepository
         private set
     lateinit var messages: MessageRepository
+    lateinit var kiko: app.rpkindwords.data.KikoRepository
+        private set
     lateinit var translation: app.rpkindwords.translate.TranslationService
         private set
     lateinit var ads: app.rpkindwords.ads.AdsConsent
@@ -28,14 +30,18 @@ class KindWordsApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        val db = Room.databaseBuilder(this, AppDatabase::class.java, "kindwords.db").build()
+        val db = Room.databaseBuilder(this, AppDatabase::class.java, "kindwords.db")
+            .addMigrations(AppDatabase.MIGRATION_1_2)
+            .build()
         settings = SettingsRepository(this)
+        kiko = app.rpkindwords.data.KikoRepository(db.kikoDao())
         messages = MessageRepository(db.messageDao(), settings, AssetContentSource(this))
         translation = app.rpkindwords.translate.TranslationService(this, settings)
         ads = app.rpkindwords.ads.AdsConsent(this)
         NotificationHelper.createChannel(this)
         appScope.launch {
             messages.ensureSeeded()
+            runCatching { kiko.tick() } // Offline-Fortschritt nur aus der Zeitdifferenz
             // Update-Kanal: neue Sätze aus Supabase (höchstens einmal pro Tag, Fehler lassen den Bestand unberührt).
             launch {
                 val api = app.rpkindwords.data.SupabaseApi(BuildConfig.SUPABASE_URL, BuildConfig.SUPABASE_KEY)

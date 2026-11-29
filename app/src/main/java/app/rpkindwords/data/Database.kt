@@ -9,6 +9,8 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.RoomDatabase
 import androidx.room.Update
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
 
 object Source {
@@ -98,7 +100,22 @@ interface MessageDao {
     suspend fun countVisible(language: String): Int
 }
 
-@Database(entities = [MessageEntity::class], version = 1, exportSchema = true)
+@Database(entities = [MessageEntity::class, KikoEntity::class], version = 2, exportSchema = true)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun messageDao(): MessageDao
+    abstract fun kikoDao(): KikoDao
+
+    companion object {
+        /** 1.1.2 -> 1.2.0: neue Tabelle für Kiko, bestehende Daten bleiben unberührt. */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `kiko_state` (`id` INTEGER NOT NULL, `level` INTEGER NOT NULL, " +
+                        "`xp` INTEGER NOT NULL, `lastTickMillis` INTEGER NOT NULL, `actionDay` INTEGER NOT NULL, " +
+                        "`shareToday` INTEGER NOT NULL, `favoriteToday` INTEGER NOT NULL, `reminderToday` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`id`))",
+                )
+            }
+        }
+    }
 }

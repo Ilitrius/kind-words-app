@@ -34,6 +34,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val messages = app.messages
     private val translation = app.translation
     private val settings = app.settings
+    private val kikoRepo = app.kiko
+
+    val kiko: StateFlow<app.rpkindwords.data.KikoEntity> =
+        kikoRepo.state.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), app.rpkindwords.data.KikoEntity())
+    fun recordKiko(event: app.rpkindwords.data.KikoEvent) { viewModelScope.launch { kikoRepo.record(event) } }
 
     /** Spendenbitte: nur bei jedem 4. echten App-Start (Zähler lokal, überlebt Drehen/Sprachwechsel ohne erneute Zählung). */
     private val _donatePrompt = MutableStateFlow(false)
@@ -109,6 +114,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             positiveForCurrent = false
             next?.let { messages.recordShown(it.id) }
         }
+    }
+
+    /** Teilen/Kopieren: positive Rückmeldung plus Wachstum für Kiko (pro Tag gedeckelt). */
+    fun recordShared(id: String) {
+        recordPositive(id)
+        recordKiko(app.rpkindwords.data.KikoEvent.SHARE)
     }
 
     /** Teilen oder Kopieren eines Satzes zählt als positive Rückmeldung (nur lokal gespeichert). */
@@ -191,7 +202,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun selectCategory(c: String?) { _category.value = c }
     suspend fun setContentLanguage(lang: String?) { settings.setContentLanguage(lang) }
     fun toggleFavorite(m: MessageEntity) {
-        if (!m.favorite) recordPositive(m.id)
+        if (!m.favorite) {
+            recordPositive(m.id)
+            recordKiko(app.rpkindwords.data.KikoEvent.FAVORITE)
+        }
         viewModelScope.launch { messages.setFavorite(m.id, !m.favorite) }
     }
 

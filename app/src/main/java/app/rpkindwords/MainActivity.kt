@@ -37,6 +37,7 @@ class MainActivity : ComponentActivity() {
         // Randlos ohne die veralteten Statusleisten-/Navigationsleisten-Farb-APIs (Play-Hinweis, Android 15)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         updates.register()
+        if (savedInstanceState == null) handleReminderIntent(intent)
         lifecycleScope.launch {
             if (SettingsRepository(applicationContext).shouldCheckUpdate()) updates.check()
         }
@@ -50,6 +51,19 @@ class MainActivity : ComponentActivity() {
                     onRestartForUpdate = { updates.completeUpdate() },
                 )
             }
+        }
+    }
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        handleReminderIntent(intent)
+    }
+
+    /** Öffnen über die Erinnerung lässt Kiko wachsen (einmal pro Intent, am Tag gedeckelt). */
+    private fun handleReminderIntent(intent: android.content.Intent?) {
+        if (intent?.getBooleanExtra(app.rpkindwords.reminder.NotificationHelper.EXTRA_FROM_REMINDER, false) == true) {
+            intent.removeExtra(app.rpkindwords.reminder.NotificationHelper.EXTRA_FROM_REMINDER)
+            vm.recordKiko(app.rpkindwords.data.KikoEvent.REMINDER)
         }
     }
 
