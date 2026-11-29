@@ -27,6 +27,7 @@ android {
     defaultConfig {
         applicationId = "app.rpkindwords"
         minSdk = 26
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         targetSdk = 36
         versionCode = APP_VERSION_CODE
         versionName = APP_VERSION_NAME
@@ -61,6 +62,8 @@ android {
             }
         }
     }
+
+    sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
 
     buildTypes {
         release {
@@ -116,6 +119,9 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.junit)
     testImplementation(libs.org.json)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.room.testing)
 }
 
 // Warnung, solange im Release noch Googles Test-IDs stehen (dann gibt es keine Einnahmen).
