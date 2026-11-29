@@ -32,7 +32,7 @@ Das „Gehirn“ des Projekts: Entscheidungen, Fakten, Fallstricke. Wird von Men
 ## Kiko-Mini-Modus (2026-11-29, Zeitbox 3 Wochen, Entscheidung nach Retention Tag 7/30)
 - Room v2: Tabelle `kiko_state` (eine Zeile id=1), `AppDatabase.MIGRATION_1_2`; Regeln rein in `data/Kiko.kt` (`KikoRules`, getestet in `KikoRulesTest`), Zugriff `KikoRepository`, UI `ui/KikoCard.kt` (Vektor-Platzhalter, Atmen respektiert Animator-Skala).
 - XP: Teilen/Kopieren 5 (max 3/Tag), Favorit 3 (max 3/Tag), Öffnen über Erinnerung 4 (1/Tag; "abhaken" gibt es nicht), Offline 1 XP je 6 h seit letztem Start (max 4). 8 Stufen bis 450 XP. Kein WorkManager, kein Hintergrunddienst, keine neue Berechtigung, kein Tracking.
-- Offen: `app/schemas/.../2.json` entsteht erst beim ersten lokalen Build (kein SDK in der Cloud) und muss mit eingecheckt werden; Migrationstest (androidTest) fehlt; Bildrechte Kiko (TODO 7) vor Austausch des Platzhalters klären; Auto-Backup/Data-Extraction-Regeln prüfen (`<cloud-backup />` ohne Excludes bei `allowBackup="false"`, Datenschutz sagt "deaktiviert").
+- Offen: `app/schemas/.../2.json` entsteht erst beim ersten lokalen Build (kein SDK in der Cloud) und muss mit eingecheckt werden; Migrationstest (androidTest) fehlt; Bildrechte Kiko (TODO 7) vor Austausch des Platzhalters klären. Backup: `data_extraction_rules.xml` schließt Cloud-Backup jetzt in allen Domains aus (passt zu Datenschutz "Auto-Backup deaktiviert"); `device-transfer` bewusst unverändert.
 
 ## Fallstricke
 - `Icons.Filled.*` braucht `material-icons-core` explizit als Dependency (kommt nicht transitiv durch material3); `ContentCopy` etc. sind nur in `-extended` (bewusst nicht genutzt, zu groß).
