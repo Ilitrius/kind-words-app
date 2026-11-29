@@ -132,3 +132,12 @@ gradle.taskGraph.whenReady {
         logger.warn("WARNUNG: Release mit AdMob-Test-IDs (ADMOB_APP_ID/ADMOB_BANNER_ID in gradle.properties echte IDs eintragen).")
     }
 }
+
+// Room-Testing (MigrationTestHelper) braucht kotlinx-serialization >= 1.8; die App-Runtime liefert 1.7.3 (Constraint) und AGP erzwingt sie auch im androidTest.
+configurations.matching { it.name.startsWith("debugAndroidTest") }.configureEach {
+    resolutionStrategy.eachDependency {
+        if (requested.group == "org.jetbrains.kotlinx" && requested.name.startsWith("kotlinx-serialization-")) {
+            useVersion(libs.versions.kotlinxSerialization.get())
+        }
+    }
+}
