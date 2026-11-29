@@ -17,7 +17,8 @@ WHAT YOU CAN DO
 • Share to any messenger in one tap, or copy
 • Save favorites, and they get suggested more often
 • Write, edit and keep your own sentences. Suggestions slowly adapt to your style
-• A home screen widget with a kind word of the day, new every day, with your choice of category, plus "New" and "Share" buttons
+• A home screen widget with a kind word of the day, with your choice of category, "New", "Share" and favorite buttons, plus Kiko
+• Kiko, your little gecko: he grows when you share sentences, save favorites or open the app from a reminder, and shows his level in the widget too
 • Reminders at fixed times, or at random within a window, on the days you pick
 • Back up your sentences, favorites and settings to a file, for example for a new phone
 • A short introduction at first start that you can skip
@@ -26,10 +27,10 @@ WHAT YOU CAN DO
 • Light and dark mode
 
 FOR EVERY MOMENT
-Romantic quotes, declarations of love and compliments for her and for him. Warm words for new couples, engaged and married partners, and those who have been together for years. Plus words to cheer someone up or comfort them, an honest sorry or a heartfelt thank you. Fitting texts for Valentine's Day, wedding anniversaries and birthdays, little love notes, relationship moments in daily life, and emojis or text symbols to send.
+Romantic quotes, declarations of love and compliments for her and for him, for new couples, engaged and married partners and those together for years. Plus words to cheer someone up or comfort them, an honest sorry or a heartfelt thank you, fitting Valentine's Day, wedding anniversaries and birthdays.
 
 PRIVACY
-• Your sentences, favorites and settings stay on your device
+• Your sentences, favorites, settings and Kiko's progress stay on your device
 • No account needed
 • The app contains ads: one small banner from Google AdMob, only on the home screen and on favorites. In the EU, the UK and Switzerland we ask for your permission first, and you can change it any time in the settings under "Privacy options for ads". If you say no, you see no ads
 • For ads, Google processes for example the advertising ID, approximate location, device info and ad interactions
