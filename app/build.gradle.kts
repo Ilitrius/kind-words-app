@@ -11,8 +11,8 @@ val TEST_APP_ID = "ca-app-pub-3940256099942544~3347511713"
 val TEST_BANNER_ID = "ca-app-pub-3940256099942544/9214589741"
 
 // Eine Quelle für die Version: steht auch im Dateinamen von AAB/APK (kindwords-<version>-build<code>-release.aab).
-val APP_VERSION_CODE = 24
-val APP_VERSION_NAME = "1.2.0"
+val APP_VERSION_CODE = 25
+val APP_VERSION_NAME = "1.2.1"
 
 base.archivesName.set("kindwords-$APP_VERSION_NAME-build$APP_VERSION_CODE")
 
