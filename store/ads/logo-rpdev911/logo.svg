@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <g transform="translate(70 80)">
+    <rect width="160" height="160" rx="38" fill="#4a5fd1"/>
+    <text x="77" y="102" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="80" fill="#ffffff">RP</text>
+    <rect x="87" y="125" width="32" height="9" rx="4.5" fill="#a8b5ff"/>
+  </g>
+  <text x="256" y="188" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="74" textLength="320" lengthAdjust="spacingAndGlyphs"><tspan fill="#1d1d28">rpdev</tspan><tspan fill="#4a5fd1">911</tspan></text>
+</svg>
