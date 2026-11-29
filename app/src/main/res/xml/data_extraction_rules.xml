@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Cloud-Backup bewusst aus (Datenschutzerklärung: "Auto-Backup deaktiviert"): nichts wird gesichert,
-     auch nicht Kikos Zustand. Geräte-zu-Gerät-Übertragung bleibt unverändert. -->
+<!-- Cloud-Backup und Geräte-Übertragung bewusst aus (Datenschutzerklärung: "Auto-Backup deaktiviert"):
+     nichts wird übertragen, auch nicht Kikos Zustand. Sicherung läuft nur über den JSON-Export in den Einstellungen. -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="root" />
@@ -9,5 +9,11 @@
         <exclude domain="sharedpref" />
         <exclude domain="external" />
     </cloud-backup>
-    <device-transfer />
+    <device-transfer>
+        <exclude domain="root" />
+        <exclude domain="file" />
+        <exclude domain="database" />
+        <exclude domain="sharedpref" />
+        <exclude domain="external" />
+    </device-transfer>
 </data-extraction-rules>
