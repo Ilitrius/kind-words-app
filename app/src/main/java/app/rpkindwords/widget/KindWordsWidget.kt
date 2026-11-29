@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -48,11 +49,14 @@ import androidx.glance.LocalSize
 import app.rpkindwords.KindWordsApp
 import app.rpkindwords.MainActivity
 import app.rpkindwords.R
+import app.rpkindwords.data.KikoEntity
+import app.rpkindwords.data.KikoRules
 import app.rpkindwords.data.Languages
 import app.rpkindwords.data.LocaleContext
 import app.rpkindwords.ui.theme.DarkColors
 import app.rpkindwords.ui.theme.LightColors
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.util.Locale
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.first
@@ -60,6 +64,14 @@ import kotlinx.coroutines.flow.first
 private val SMALL = DpSize(110.dp, 110.dp)
 private val WIDE = DpSize(250.dp, 110.dp)
 private val LARGE = DpSize(250.dp, 180.dp)
+
+/** Platzhalter-Posen von Kiko (erzeugt aus store/graphics/mascot/build_widget_posen.py); sie unterscheiden sich nur dezent. */
+private val KIKO_POSES = intArrayOf(
+    R.drawable.widget_kiko_pose1,
+    R.drawable.widget_kiko_pose2,
+    R.drawable.widget_kiko_pose3,
+    R.drawable.widget_kiko_pose4,
+)
 
 /** Anzeige des Widgets: der Satz in der Inhaltssprache der App, passend zur gewählten Kategorie. */
 private class WidgetView(
@@ -71,6 +83,10 @@ private class WidgetView(
     val emptyLabel: String,
     val shareAction: Action?,
     val favorite: Boolean,
+    val kikoPose: Int,
+    val kikoScale: Float,
+    val kikoLabel: String,
+    val kikoDescription: String,
 )
 
 object WidgetContent {
@@ -115,6 +131,11 @@ class KindWordsWidget : GlanceAppWidget() {
                 actionStartActivity<WidgetShareActivity>(actionParametersOf(WidgetShareActivity.TEXT to it.text))
             }
             val favorite = data?.messageId?.takeIf { it.isNotBlank() }?.let { runCatching { app.messages.isFavorite(it) }.getOrDefault(false) } ?: false
+            // Kiko: Stufe aus der Datenbank (wie die Karte in der App), Pose wechselt höchstens alle 8 Stunden.
+            val kikoState = runCatching { app.kiko.state.first() }.getOrDefault(KikoEntity())
+            val now = LocalDateTime.now()
+            val pose = KIKO_POSES[WidgetRules.kikoPoseIndex(now.toLocalDate().toEpochDay(), now.hour, KIKO_POSES.size)]
+            val shownLevel = kikoState.level + 1
             return WidgetView(
                 appName = ctx.getString(R.string.app_name),
                 text = data?.text?.takeIf { it.isNotBlank() },
@@ -124,6 +145,10 @@ class KindWordsWidget : GlanceAppWidget() {
                 emptyLabel = ctx.getString(R.string.widget_empty),
                 shareAction = share,
                 favorite = favorite,
+                kikoPose = pose,
+                kikoScale = WidgetRules.kikoScale(kikoState.level, KikoRules.maxLevel),
+                kikoLabel = ctx.getString(R.string.widget_kiko_stage, shownLevel),
+                kikoDescription = ctx.getString(R.string.kiko_description, ctx.getString(R.string.kiko_level, shownLevel, KikoRules.maxLevel + 1)),
             )
         }
 
@@ -154,47 +179,43 @@ private fun WidgetBody(v: WidgetView) {
     val wide = size.width >= WIDE.width
     val large = size.height >= LARGE.height
     val colors = GlanceTheme.colors
+    val buttonHeight = if (wide) 34.dp else 30.dp
     Box(
         modifier = GlanceModifier.fillMaxSize()
             .background(colors.primaryContainer)
             .cornerRadius(24.dp)
-            .padding(if (wide) 12.dp else 10.dp)
+            .padding(if (wide) 12.dp else 8.dp)
             .clickable(actionStartActivity<MainActivity>()),
     ) {
         Column(modifier = GlanceModifier.fillMaxSize()) {
-            if (large) {
-                Text(
-                    text = v.appName,
-                    maxLines = 1,
-                    style = TextStyle(color = colors.primary, fontSize = 12.sp, fontWeight = FontWeight.Bold),
-                )
-                Spacer(GlanceModifier.height(6.dp))
-            }
+            KikoHeader(v, large = large, headerHeight = if (large) 48.dp else if (wide) 32.dp else 26.dp)
+            Spacer(GlanceModifier.height(if (large) 6.dp else 3.dp))
             Box(modifier = GlanceModifier.fillMaxWidth().defaultWeight(), contentAlignment = Alignment.CenterStart) {
                 Text(
                     text = v.text ?: v.emptyLabel,
                     maxLines = if (large) 6 else if (wide) 4 else 5,
                     style = TextStyle(
                         color = colors.onPrimaryContainer,
-                        fontSize = if (large) 22.sp else if (wide) 16.sp else 14.sp,
+                        fontSize = if (large) 22.sp else if (wide) 16.sp else 13.sp,
                         fontWeight = FontWeight.Medium,
                         textAlign = TextAlign.Start,
                     ),
                 )
             }
             if (v.text != null) {
-                Spacer(GlanceModifier.height(6.dp))
+                Spacer(GlanceModifier.height(if (wide) 6.dp else 4.dp))
                 Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    ActionButton(R.drawable.ic_widget_refresh, if (wide) v.newLabel else null, v.newLabel, actionRunCallback<NextSentenceAction>(), GlanceModifier.defaultWeight())
+                    ActionButton(R.drawable.ic_widget_refresh, if (wide) v.newLabel else null, v.newLabel, actionRunCallback<NextSentenceAction>(), GlanceModifier.defaultWeight(), buttonHeight)
                     Spacer(GlanceModifier.width(if (wide) 8.dp else 4.dp))
                     v.shareAction?.let {
-                        ActionButton(R.drawable.ic_widget_share, if (wide) v.shareLabel else null, v.shareLabel, it, GlanceModifier.defaultWeight())
+                        ActionButton(R.drawable.ic_widget_share, if (wide) v.shareLabel else null, v.shareLabel, it, GlanceModifier.defaultWeight(), buttonHeight)
                         Spacer(GlanceModifier.width(if (wide) 8.dp else 4.dp))
                     }
                     ActionButton(
                         if (v.favorite) R.drawable.ic_widget_heart else R.drawable.ic_widget_heart_outline,
                         null, v.favoriteLabel, actionRunCallback<FavoriteAction>(),
                         if (wide) GlanceModifier.width(44.dp) else GlanceModifier.defaultWeight(),
+                        buttonHeight,
                     )
                 }
             }
@@ -202,13 +223,39 @@ private fun WidgetBody(v: WidgetView) {
     }
 }
 
+/**
+ * Kopfzeile mit Kiko und seiner Stufe als kurzem Text. Kiko wächst mit der Stufe (55 % bis 100 % der Kopfzeilenhöhe).
+ * Klein und breit: Kiko links, Stufe rechts daneben. Groß: App-Name links, Stufe und Kiko rechts.
+ */
+@Composable
+private fun KikoHeader(v: WidgetView, large: Boolean, headerHeight: Dp) {
+    val colors = GlanceTheme.colors
+    val stage = TextStyle(color = colors.primary, fontSize = if (large) 12.sp else 11.sp, fontWeight = FontWeight.Bold)
+    Row(modifier = GlanceModifier.fillMaxWidth().height(headerHeight), verticalAlignment = Alignment.CenterVertically) {
+        if (large) {
+            Text(text = v.appName, maxLines = 1, modifier = GlanceModifier.defaultWeight(), style = stage)
+            Text(text = v.kikoLabel, maxLines = 1, style = stage)
+            Spacer(GlanceModifier.width(6.dp))
+        }
+        Image(
+            provider = ImageProvider(v.kikoPose),
+            contentDescription = v.kikoDescription,
+            modifier = GlanceModifier.size(headerHeight * v.kikoScale),
+        )
+        if (!large) {
+            Spacer(GlanceModifier.width(4.dp))
+            Text(text = v.kikoLabel, maxLines = 1, style = stage)
+        }
+    }
+}
+
 /** Runder Knopf der Leiste: Symbol, auf breiten Widgets mit Beschriftung. */
 @Composable
-private fun ActionButton(icon: Int, label: String?, description: String, action: Action, modifier: GlanceModifier) {
+private fun ActionButton(icon: Int, label: String?, description: String, action: Action, modifier: GlanceModifier, height: Dp = 34.dp) {
     val colors = GlanceTheme.colors
     Box(
         modifier = modifier
-            .height(34.dp)
+            .height(height)
             .background(colors.primary)
             .cornerRadius(17.dp)
             .clickable(action),

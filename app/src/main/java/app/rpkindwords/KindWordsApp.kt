@@ -14,6 +14,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 class KindWordsApp : Application() {
@@ -55,6 +56,13 @@ class KindWordsApp : Application() {
             // Ohne Widgets kostet das fast nichts.
             launch {
                 settings.contentLanguageOverride.distinctUntilChanged().collect {
+                    runCatching { app.rpkindwords.widget.KindWordsWidget().updateAll(this@KindWordsApp) }
+                    app.rpkindwords.widget.WidgetRefresh.notifyChanged()
+                }
+            }
+            // Kiko im Widget: bei Stufenwechsel neu zeichnen (seine Größe wächst mit der Stufe).
+            launch {
+                kiko.state.map { it.level }.distinctUntilChanged().collect {
                     runCatching { app.rpkindwords.widget.KindWordsWidget().updateAll(this@KindWordsApp) }
                     app.rpkindwords.widget.WidgetRefresh.notifyChanged()
                 }

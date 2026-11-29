@@ -19,4 +19,15 @@ object WidgetRules {
     /** Neuer Satz nötig: noch keiner, neuer Kalendertag oder andere Inhaltssprache. */
     fun needsNewSentence(data: WidgetData, todayEpochDay: Long, lang: String): Boolean =
         data.text.isBlank() || data.epochDay != todayEpochDay || data.lang != lang
+
+    /** Kikos Größe im Widget: wächst mit der Stufe von 55 % bis 100 % (gleiche Formel wie die Kiko-Karte in der App). */
+    fun kikoScale(level: Int, maxLevel: Int): Float =
+        if (maxLevel <= 0) 1f else 0.55f + 0.45f * level.coerceIn(0, maxLevel) / maxLevel
+
+    /** Pose von Kiko: wechselt höchstens alle 8 Stunden (3 Zeitfenster pro Tag), ohne zusätzlichen Speicher. */
+    fun kikoPoseIndex(epochDay: Long, hourOfDay: Int, poseCount: Int): Int {
+        if (poseCount <= 0) return 0
+        val slot = epochDay * 3 + hourOfDay.coerceIn(0, 23) / 8
+        return Math.floorMod(slot, poseCount.toLong()).toInt()
+    }
 }
