@@ -63,6 +63,6 @@ Viele Grüße, Testers Community Team
 
 ---
 ## Einordnung (Claude)
-- Der Bericht ist allgemein gehalten. Bestätigt ist: kein Onboarding, kein Bewertungs-Button, kurze Beschreibung (inzwischen erweitert, 1.0.9) und Screenshots noch ohne Textüberlagerung.
+- Der Bericht ist allgemein gehalten. Bestätigt war (Stand 2026-11-06): kein Onboarding, kein Bewertungs-Button, kurze Beschreibung und Screenshots noch ohne Textüberlagerung. Stand 2026-12-07: Onboarding (seit 1.0.10, jetzt 4 Schritte), „App bewerten“ und „Feedback senden“ in den Einstellungen sind umgesetzt, die Beschreibung ist erweitert; Screenshots wurden am 2026-11-06 mit Überschriften neu erzeugt; neue Screenshots mit Widget stehen laut `TODO.md` (Punkt 8) noch aus.
 - Nutzerstimmen nur verwenden, wenn sie echt sind und die Person zugestimmt hat; nichts erfinden.
 - „In-App-Review“ und „Feedback“ prüfen auf Datenschutz/Data Safety (Play-Dienste-Aufruf) und auf die Regel „keine Internetberechtigung“ (Review-API braucht sie nicht, Play-Dienste übernehmen).

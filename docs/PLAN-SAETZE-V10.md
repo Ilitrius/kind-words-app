@@ -1,5 +1,7 @@
 # Plan: Satzrunde Content v10 (Entwurf, 2026-11-23)
 
+> **Status (Abgleich 2026-12-07): umgesetzt.** Content v10 entspricht Variante B (970 Textsätze je Sprache) und ging mit Version 1.1.0 (Build 17) raus, nicht mit 1.2.0/Build 18 wie unten geplant. Inzwischen Content v11 (je 1250 Sätze: 1110 Text + 70 Emoji + 70 Textsymbole). Aufnahmen gibt es weiter nur für 670 Textsätze je Sprache (`assets/voice/<lang>/`); der Zustand „jeder Textsatz hat eine Aufnahme“ wurde nie erreicht, neuere Sätze nutzen die Gerätestimme. Der Text darunter ist der ursprüngliche Plan.
+
 Ziel: deutlich mehr Sätze, die alle natürlich und warm klingen (Nutzerwunsch), ohne Qualitätsverlust gegenüber v9.
 
 ## Ausgangslage (v9, geprüft am 2026-11-23)

@@ -131,8 +131,16 @@ Kiko the baby leopard gecko, head and shoulders only, head tilted, big golden-ri
 ## Eingebaut (2026-11-24, Branch feature/nav-slide-title-icon)
 
 - WebP-Dateien in `app/src/main/res/drawable-nodpi/` (`kiko_pose1_winken` bis `kiko_pose8_brille`), Composable `Mascot` in `ui/Mascot.kt` (dekorativ, ohne Beschreibung).
-- Einführung: Seite 1 Pose 1 (winkt), Seite 2 Pose 2 (Herz), Seite 3 Pose 7 (jubelt), je 200 dp.
+- Einführung: Seite 1 Pose 1 (winkt), Seite 2 Pose 2 (Herz), Seite 3 Pose 8 (Sonnenbrille, „Das ist Kiko“, seit 1.2.1), Seite 4 Pose 7 (jubelt), je 200 dp. _(Ursprünglich 3 Seiten, Seite 3 war Pose 7.)_
 - Leerer Zustand Favoriten: Pose 6 (fragend); "Meine Worte" leer: Pose 4 (Stift), je 160 dp.
 - Geprüft auf dem Emulator (Pixel API 35, Debug-Build, Englisch); Dunkelmodus, Deutsch und kleine Displays noch nicht.
 - Titelzeile (alle Bildschirme mit `ScreenTitle`): rechts Pose 2 (`MascotOffering` in `ui/Mascot.kt`), 56 dp. Das Herz wird "nach vorn gestreckt" durch Wachsen der ganzen Figur um 24 % (Ankerpunkt unten Mitte, 0,8 s), 0,4 s halten, 0,8 s zurück, 0,6 s Pause. Bei ANIMATOR_DURATION_SCALE = 0 bleibt das Bild ruhig. Grenze: Die Figur ist ein Rasterbild, Arme und Herz bewegen sich nicht einzeln. Echte Armbewegung ginge nur mit einer Vektorversion mit getrenntem Herz.
 - Home-Karte (`HomeScreen`, 120 dp): Kategorie "goodnight" zeigt Pose 5 (Nacht), "humor" Pose 8 (Brille); ohne Satz (beim Laden oder wenn nichts passt) lugt Pose 3 über die Kante. Auf dem Emulator geprüft: Gute Nacht und Humor; der Zustand ohne Satz wurde nicht gesehen. Alle 8 Posen sind damit im Einsatz.
+
+## Stand 1.3.0 (Abgleich mit dem Code, 2026-12-07)
+
+- **Name:** „Kiko“ ist der Name in App, Einführung und Widget; die Namens-/Markenprüfung aus dem Abschnitt „Figur“ ist laut `BRAIN.md` weiter offen.
+- **Kiko-Mini-Modus (seit 1.2.0):** `ui/KikoCard.kt` (Home) zeigt Kiko als **Vektor-Platzhalter** mit Stufe und XP-Balken; die Rasterposen oben bleiben für Einführung, leere Zustände, Titelzeile und Home-Karte. Acht Stufen (Schwellen 0/15/40/80/140/220/320/450 XP), Regeln in `data/Kiko.kt`.
+- **Serie (1.3.0):** 5 Tage in Folge = einmalig 10 XP, ein Gnadentag je Serie, Anzeige „🔥 n“ in Karte und Widget.
+- **Widget:** Kiko in allen drei Größen mit vier Vektor-Posen (`widget_kiko_pose1..4`, erzeugt mit `build_widget_posen.py`), Pose wechselt höchstens alle 8 h.
+- **Offen:** Bildrechte der Posen 1 und 2 (Free-Plan, Wasserzeichen) vor dem Ersatz des Vektor-Platzhalters klären.
