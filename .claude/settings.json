@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(**/keystore.properties)",
+      "Edit(**/*.jks)",
+      "Edit(**/*.keystore)",
+      "Edit(**/play-service-account*.json)",
+      "Edit(//d/AI_KI/kind-words-keys/**)"
+    ]
+  }
+}
