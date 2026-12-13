@@ -36,8 +36,8 @@ DATENSCHUTZ
 • Für die Werbung verarbeitet Google zum Beispiel Werbe-ID, ungefähren Standort, Geräteinfos und Anzeigeninteraktionen
 • Vorlesen läuft ohne Internet: die natürlichen Sprachaufnahmen gehören zur App (synthetische Stimme), eigene Sätze liest die Sprachausgabe deines Geräts
 • Das Widget arbeitet nur auf dem Gerät und zeigt keine Werbung
-• Das Übersetzen ist optional und standardmäßig aus. Erst nach deiner Einwilligung nutzt die App Google ML Kit: Sätze werden auf dem Gerät übersetzt, die Sprachmodelle lädt die App einmalig aus dem Internet, und Google kann dabei technische Diagnosedaten erhalten
+• Das Übersetzen ist optional und standardmäßig aus. Erst nach deiner Einwilligung nutzt die App Google ML Kit: Sätze werden auf dem Gerät übersetzt, die Sprachmodelle lädt die App einmalig aus dem Internet, Google kann dabei technische Diagnosedaten erhalten
 • Deine Sätze und Favoriten sendet die App nie; Hinweise auf neue Versionen kommen über Google Play
 • Die Datenschutzerklärung findest du in den Einstellungen
 
-Kind Words ist kostenlos und finanziert sich über das kleine Werbebanner. Ideen oder Fehler? Schreib uns über „Feedback senden“.
+Kind Words ist kostenlos (kleines Werbebanner). Ideen oder Fehler? „Feedback senden“ oder unser Discord: https://discord.gg/mxK9psn4W

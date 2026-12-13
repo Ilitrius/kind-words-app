@@ -274,13 +274,18 @@ fun SettingsScreen(vm: MainViewModel, modifier: Modifier = Modifier) {
                 val subject = stringResource(R.string.feedback_subject, version)
                 val rateError = stringResource(R.string.rate_error)
                 val feedbackError = stringResource(R.string.feedback_error)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                val discordUrl = stringResource(R.string.discord_url)
+                val discordError = stringResource(R.string.discord_error)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilledTonalButton(onClick = {
                         if (!openRate(context, marketUrl, webUrl)) Toast.makeText(context, rateError, Toast.LENGTH_SHORT).show()
                     }) { Text(stringResource(R.string.rate_button)) }
                     OutlinedButton(onClick = {
                         if (!sendFeedback(context, email, subject)) Toast.makeText(context, feedbackError, Toast.LENGTH_SHORT).show()
                     }) { Text(stringResource(R.string.feedback_button)) }
+                    OutlinedButton(onClick = {
+                        if (!openRate(context, discordUrl, discordUrl)) Toast.makeText(context, discordError, Toast.LENGTH_SHORT).show()
+                    }) { Text(stringResource(R.string.discord_button)) }
                 }
             }
         }
