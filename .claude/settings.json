@@ -7,5 +7,19 @@
       "Edit(**/play-service-account*.json)",
       "Edit(//d/AI_KI/kind-words-keys/**)"
     ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/precommit-check.sh\"",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
   }
 }
