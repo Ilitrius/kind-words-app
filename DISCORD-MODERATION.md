@@ -78,7 +78,7 @@ Limits: up to 6 keyword rules, 1 spam, 1 mention-spam and 1 profile rule.
 First set every rule to "alert to #mod-log" only, watch for a week, then switch to Block. Exempt: Moderator, Admin.
 
 1. **Preset lists:** profanity, sexual content, slurs. Block, alert.
-2. **Invite links:** `discord.gg/*`, `discord.com/invite/*`, `discordapp.com/invite/*`; allowed: `discord.gg/mxK9psn4W`. Block, alert, timeout 10 min.
+2. **Invite links:** `discord.gg/*`, `discord.com/invite/*`, `discordapp.com/invite/*`; allowed: `discord.gg/BeCMZsvv9V`. Block, alert, timeout 10 min.
 3. **Scams/short links:** `*free nitro*`, `*gratis nitro*`, `*steamcommunity.com/gift*`, `*bit.ly/*`, `*tinyurl.com/*`, `*t.me/*`. Block, alert, timeout 1 h.
 4. **Private data (regex):** email `[\w.+-]+@[\w-]+\.[\w.-]+`, phone `\+?\d[\d\s/\-()]{8,}\d`. Block, alert, message "Please do not post private data. See #rules, point 4." Also exempt: `#internal`. Careful: the phone regex hits game numbers in `#rpg-*` (e.g. gold `1 234 567 890`); watch or exempt there.
 5. **RPCT protection (only `#rpct-*`):** `*zigaretten kaufen*`, `*tabak kaufen*`, `*zigaretten günstig*`, `*buy cigarettes*`, `*cheap cigarettes*`, `*vape shop*`, `*shisha*`. Block, alert. Only a start, extend with real cases.

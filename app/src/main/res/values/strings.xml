@@ -109,7 +109,7 @@
     <string name="rate_error">The Play Store could not be opened.</string>
     <string name="feedback_error">No email app found.</string>
     <string name="feedback_subject">Kind Words feedback (%1$s)</string>
-    <string name="discord_url" translatable="false">https://discord.gg/mxK9psn4W</string>
+    <string name="discord_url" translatable="false">https://discord.gg/BeCMZsvv9V</string>
     <string name="discord_button">Join Discord</string>
     <string name="discord_error">The Discord link could not be opened.</string>
 
