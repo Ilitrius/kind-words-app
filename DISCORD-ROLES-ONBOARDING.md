@@ -2,83 +2,56 @@
 
 Paste into Discord. Onboarding: Server Settings → Onboarding.
 
-## #choose-roles
+## #choose-roles (posted)
 
 ```
-# 🎭 Choose your roles
+**Pick your apps** 🎯
 
-Pick the apps you care about. You will get announcements and updates only for those apps. One click on the icon gives you the role, a second click removes it.
+You only see the channels of the apps you use.
 
-**My apps**
-1. 💬 **Kind Words**: news about the sentences and the app
-2. ⚔️ **Idle RPG**: news about the game, balance and new zones
-3. 🚬 **RPCT**: news about the log (adults only, 18+)
+1. 💌 **Kind Words**: sentences, bugs, ideas
+2. ⚔️ **Idle RPG**: builds, screenshots, bugs, ideas
+3. 📊 **RPCT (18+)**: tracker feedback, bugs, ideas
 
-**Tester**
-4. 🧪 **Tester**: Do you test new versions before release? Ask a moderator. We assign this role by hand.
+**How to change your choice:**
+1. Open the server name at the top
+2. Choose **Channels & Roles**
+3. Tick or untick your apps
 
-**Notes**
-1. You can pick more than one app
-2. Roles only exist so we can ping you about news. You can change them any time
-3. The channels of an app become visible once you pick its role
-4. RPCT is for people aged 18 and over. With the role you confirm that you are an adult
+**Tester?** Beta builds are for testers only. Ask a moderator in #help.
+
+Please read #rules first. Thank you!
 ```
 
-## Onboarding
+Roles are given by the onboarding question, not by clicking in the channel. The Tester role is assigned by hand.
 
-Limits: question and answer title max. 50 characters each, description max. 100. All questions **optional**. Questions 1 and 2 multiple choice, question 3 single choice.
+## Onboarding (active)
+
+Limits: question and answer title max. 50 characters each, description max. 100. Question is optional, multiple choice.
 
 ### Question 1: Apps
 ```
 Question: Which apps do you use?
 
-1. 💬 Kind Words
+1. 💌 Kind Words
    Description: Kind sentences for every day
-   → Role: Kind Words · Channels: #kw-feedback, #kw-bugs, #kw-ideas, #kw-sentences
+   → Role: Kind Words · Channels: #kw-sentences, #kw-bugs, #kw-ideas
 2. ⚔️ Idle RPG
-   Description: First-person idle role-playing game
-   → Role: Idle RPG · Channels: #rpg-feedback, #rpg-bugs, #rpg-ideas, #rpg-builds-tips, #rpg-screenshots
-3. 🚬 RPCT (18+)
-   Description: Private log for adults. By picking it you confirm you are 18+.
-   → Role: RPCT · Channels: #rpct-feedback, #rpct-bugs, #rpct-ideas
+   Description: The idle game with heroes and loot
+   → Role: Idle RPG · Channels: #rpg-builds-tips, #rpg-screenshots, #rpg-bugs, #rpg-ideas
+3. 📊 RPCT (18+)
+   Description: Cigarette tracker. Adults only
+   → Role: RPCT · Channels: #rpct-feedback, #rpct-bugs, #rpct-ideas (private category)
 ```
 
-### Question 2: News
-```
-Question: What would you like to hear about?
+### Default channels (9)
+`#welcome`, `#rules`, `#news`, `#releases`, `#general`, `#help`, `#off-topic`, `#kw-feedback`, `#rpg-feedback`
 
-1. 🚀 New versions
-   Description: Release notes and updates
-   → Channel: #releases
-2. 🗳️ Polls and roadmap
-   Description: Help decide what comes next
-   → Channel: #news
-3. 💡 Just reading, not posting
-   Description: I am only browsing
-   → no role
-```
+### Left out on purpose
+Question 2 (news) and question 3 (reason): Discord needs a role or channel per answer, and the default channels already cover them. Add them later if needed.
 
-### Question 3: Reason
-```
-Question: What brings you here?
-
-1. 🐞 I found a bug
-   Description: We show you the bug channels
-   → Channels: all -bugs channels, #help
-2. 💭 I have an idea
-   Description: We show you the idea channels
-   → Channels: all -ideas channels
-3. ❓ I need help
-   Description: General questions about the apps
-   → Channel: #help
-4. 🧪 I want to test
-   Description: Ask a moderator, we assign the role by hand
-   → #help only, no role
-```
-
-## Setup
-1. Default channels for everyone: `#welcome`, `#rules`, `#choose-roles`, `#releases`, `#general`, `#help`
-2. App channels (`#kw-*`, `#rpg-*`, `#rpct-*`) private for the matching role; visible after question 1
+## Visibility
+1. Public: START, ANNOUNCEMENTS, KIND WORDS, IDLE RPG, COMMUNITY
+2. Private: **RPCT** category (role RPCT and Moderator), TEAM (Moderator; `#tester-builds` also Tester)
 3. Do not offer the Tester role in onboarding, assign it by hand
-4. RPCT answer: put the 18+ note in the answer description too
-5. Finally test with a second account what a new member sees
+4. Test with a second account what a new member sees (still open)
