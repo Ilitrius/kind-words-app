@@ -103,12 +103,15 @@
     <string name="update_restart">Restart</string>
 
     <string name="feedback_title">Rate &amp; feedback</string>
-    <string name="feedback_text">Enjoying Kind Words? A rating in the Play Store helps others find it. Ideas or problems? Write to us, we read every message.</string>
+    <string name="feedback_text">Enjoying Kind Words? A rating in the Play Store helps others find it. Ideas or problems? Write to us or join our Discord, we read every message.</string>
     <string name="rate_button">Rate the app</string>
     <string name="feedback_button">Send feedback</string>
     <string name="rate_error">The Play Store could not be opened.</string>
     <string name="feedback_error">No email app found.</string>
     <string name="feedback_subject">Kind Words feedback (%1$s)</string>
+    <string name="discord_url" translatable="false">https://discord.gg/BeCMZsvv9V</string>
+    <string name="discord_button">Join Discord</string>
+    <string name="discord_error">The Discord link could not be opened.</string>
 
     <string name="onboarding_skip">Skip</string>
     <string name="onboarding_next">Next</string>
