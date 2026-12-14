@@ -5,6 +5,9 @@ import java.util.UUID
 import kotlin.random.Random
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -35,6 +38,13 @@ class MessageRepository(
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
     private val seedMutex = Mutex()
+
+    private val _newByLang = MutableStateFlow<Map<String, Int>>(emptyMap())
+
+    /** Anzahl der per Abruf neu hinzugekommenen Sätze je Sprache, bis die Oberfläche sie angezeigt hat (nur im Speicher). */
+    val newByLang: StateFlow<Map<String, Int>> = _newByLang
+
+    fun consumeNew(lang: String) = _newByLang.update { it - lang }
 
     /** Idempotent: gleicht alle unterstützten Sprachen mit den gebündelten Dateien ab. Fehlende Dateien werden toleriert. */
     suspend fun ensureSeeded() = seedMutex.withLock {
@@ -67,21 +77,26 @@ class MessageRepository(
                     allReached = false
                     continue
                 }
-                changed = applyIfNewer(lang, file) || changed
+                val inserted = applyIfNewer(lang, file)
+                if (inserted != null) {
+                    changed = true
+                    if (inserted > 0) _newByLang.update { it + (lang to (it[lang] ?: 0) + inserted) }
+                }
             }
             if (allReached) settings.markRemoteChecked(clock())
             changed
         }
     }
 
-    private suspend fun applyIfNewer(lang: String, file: ContentFile): Boolean {
-        if (!ContentSync.needsSync(settings.contentVersion(lang), file)) return false
+    /** @return null, wenn nichts zu tun war; sonst die Zahl der neu eingefügten Sätze. */
+    private suspend fun applyIfNewer(lang: String, file: ContentFile): Int? {
+        if (!ContentSync.needsSync(settings.contentVersion(lang), file)) return null
         val plan = ContentSync.plan(dao.bundledForLanguage(lang), dao.userIds().toSet(), file, clock())
         if (plan.deleteIds.isNotEmpty()) dao.deleteByIds(plan.deleteIds)
         if (plan.updates.isNotEmpty()) dao.updateAll(plan.updates)
         if (plan.inserts.isNotEmpty()) dao.insertAll(plan.inserts)
         settings.setContentVersion(lang, file.version)
-        return true
+        return plan.inserts.size
     }
 
     /**
