@@ -1,6 +1,6 @@
 # Discord server: setup checklist
 
-One server for all apps (Kind Words, Idle RPG, RPCT). Server language: English. Invite link: https://discord.gg/mxK9psn4W
+One server for all apps (Kind Words, Idle RPG, RPCT). Server language: English. Invite link: https://discord.gg/BeCMZsvv9V
 The webhook URL (`DISCORD_WEBHOOK_URL`) never goes into a repository.
 
 ## Phase 1: Basics
