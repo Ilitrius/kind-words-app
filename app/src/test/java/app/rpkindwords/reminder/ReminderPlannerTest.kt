@@ -68,4 +68,19 @@ class ReminderPlannerTest {
         val s = fixed.copy(days = setOf(DayOfWeek.MONDAY))
         assertTrue(ReminderPlanner.timesForDate(s, LocalDate.of(2026, 10, 27)).isEmpty())
     }
+
+    @Test fun nonexistentLocalTimeOnDstSwitchStillGivesFutureTriggerOnThatDay() {
+        // 2026-03-29: In Berlin springt die Uhr von 02:00 auf 03:00, 02:30 gibt es nicht.
+        val s = fixed.copy(fixedTimesMin = listOf(2 * 60 + 30), days = java.time.DayOfWeek.entries.toSet())
+        val now = at(2026, 3, 29, 0, 0)
+        val next = ReminderPlanner.nextTrigger(s, now)!!
+        assertTrue(next.isAfter(now))
+        assertEquals(LocalDate.of(2026, 3, 29), next.toLocalDate())
+    }
+
+    @Test fun triggerIsStrictlyAfterNowEvenAtExactTime() {
+        val now = at(2026, 10, 26, 8, 0)
+        assertEquals(at(2026, 10, 26, 18, 0), ReminderPlanner.nextTrigger(fixed, now))
+    }
 }
+
