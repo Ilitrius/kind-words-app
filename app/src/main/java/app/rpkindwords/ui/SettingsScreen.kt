@@ -57,6 +57,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.pm.PackageInfoCompat
@@ -397,7 +399,7 @@ fun SettingsScreen(vm: MainViewModel, modifier: Modifier = Modifier) {
 
 @Composable
 private fun SectionTitle(res: Int) {
-    Text(stringResource(res), style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(res), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
