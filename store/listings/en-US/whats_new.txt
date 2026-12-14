@@ -1,1 +1,1 @@
-New: our Discord server! In the settings you will now find "Join Discord". Ask questions, give feedback and share ideas there. The button only opens the invitation link, the app sends nothing. Also: small improvements.
+New: a notice when new sentences arrive. Also better TalkBack support and small improvements.
