@@ -59,6 +59,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         .map { it ?: Languages.resolve(Locale.getDefault().language) }
         .distinctUntilChanged()
 
+    /** Neue Sätze in der aktuellen Inhaltssprache, die per Abruf dazugekommen sind (0 = nichts anzuzeigen). */
+    val newSentences: StateFlow<Int> = combine(messages.newByLang, contentLang) { m, l -> m[l] ?: 0 }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, 0)
+
+    fun newSentencesShown() {
+        viewModelScope.launch { messages.consumeNew(contentLang.first()) }
+    }
+
     val reminder: StateFlow<ReminderSettings> =
         settings.reminder.stateIn(viewModelScope, SharingStarted.Eagerly, ReminderSettings())
 
