@@ -64,6 +64,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.unit.dp
 import app.rpkindwords.MainViewModel
 import app.rpkindwords.R
@@ -109,6 +110,16 @@ fun MainScreen(
     BackHandler(enabled = tab != 0) { tab = 0 }
     val donatePrompt by vm.donatePrompt.collectAsStateWithLifecycle()
     val onboardingSeen by vm.onboardingSeen.collectAsStateWithLifecycle()
+    val newSentences by vm.newSentences.collectAsStateWithLifecycle()
+    val newSentencesText = pluralStringResource(R.plurals.new_sentences, newSentences, newSentences)
+    val snackbarScope = androidx.compose.runtime.rememberCoroutineScope()
+    androidx.compose.runtime.LaunchedEffect(newSentences, onboardingSeen) {
+        if (newSentences > 0 && onboardingSeen == true) {
+            // Eigener Scope: das Zurücksetzen des Zählers startet diesen Effekt neu und würde die Anzeige sonst abbrechen.
+            snackbarScope.launch { snackbar.showSnackbar(newSentencesText) }
+            vm.newSentencesShown()
+        }
+    }
     val speechContext = androidx.compose.ui.platform.LocalContext.current
     val speechMessages = mapOf(
         app.rpkindwords.speech.Speaker.Problem.MISSING_VOICE_DATA to stringResource(R.string.speech_missing_voice),

@@ -98,6 +98,10 @@
 
     <string name="update_available">Eine neue Version ist verfügbar.</string>
     <string name="update_action">Aktualisieren</string>
+    <plurals name="new_sentences">
+        <item quantity="one">%d neuer Satz ist da 💌</item>
+        <item quantity="other">%d neue Sätze sind da 💌</item>
+    </plurals>
     <string name="update_later">Später</string>
     <string name="update_ready">Das Update ist bereit.</string>
     <string name="update_restart">Neu starten</string>
