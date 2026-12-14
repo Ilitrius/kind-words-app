@@ -18,6 +18,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.rpkindwords.R
 
@@ -31,7 +33,7 @@ fun ScreenTitle(@StringRes title: Int, modifier: Modifier = Modifier) {
             Image(painterResource(R.drawable.ic_launcher_foreground), contentDescription = null, modifier = Modifier.size(40.dp).graphicsLayer(scaleX = 1.45f, scaleY = 1.45f))
         }
         Spacer(Modifier.width(12.dp))
-        Text(stringResource(title), Modifier.weight(1f), style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(title), Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineMedium)
         MascotOffering()
     }
 }
